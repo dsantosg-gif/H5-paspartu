@@ -1,31 +1,23 @@
-
 document.addEventListener('DOMContentLoaded', function() {
-
     const calendarEl = document.getElementById('calendar');
-
     const STORAGE_KEY = 'reservasAulas';
 
-    // Obtener reservas guardadas
     function obtenerReservas() {
-
         try {
             return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
         } catch (error) {
             console.error('Error al cargar reservas:', error);
             return [];
         }
-
     }
 
     const calendar = new FullCalendar.Calendar(calendarEl, {
-
         initialView: 'timeGridWeek',
 
         locale: 'es',
         firstDay: 1,
         weekends: false,
 
-        // Horario completo
         slotMinTime: '08:15:00',
         slotMaxTime: '22:00:00',
 
@@ -42,11 +34,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         height: 'auto',
 
-        // Mostrar inicio y fin de cada intervalo
         slotLabelContent: function(arg) {
-
             const inicio = arg.date;
-
             const fin = new Date(
                 inicio.getTime() + 25 * 60 * 1000
             );
@@ -78,15 +67,10 @@ document.addEventListener('DOMContentLoaded', function() {
             list: 'Lista'
         },
 
-        // Cargar reservas desde localStorage
         events: function(fetchInfo, successCallback, failureCallback) {
-
             try {
-
                 const reservas = obtenerReservas();
-
                 const eventos = reservas.map(function(reserva) {
-
                     return {
                         id: reserva.id,
 
@@ -108,27 +92,17 @@ document.addEventListener('DOMContentLoaded', function() {
                             fecha: reserva.fecha,
                             horario: reserva.inicio + ' - ' + reserva.fin
                         }
-
                     };
-
                 });
-
                 successCallback(eventos);
-
             } catch (error) {
-
                 failureCallback(error);
-
             }
-
         },
 
-        // Mostrar información al pulsar una reserva
         eventClick: function(info) {
-
             const evento = info.event;
             const datos = evento.extendedProps;
-
             alert(
                 'DATOS DE LA RESERVA\n\n' +
                 'Nombre: ' + datos.nombre + '\n' +
@@ -137,20 +111,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 'Fecha: ' + datos.fecha + '\n' +
                 'Horario: ' + datos.horario
             );
-
         }
-
     });
 
     calendar.render();
 
-    // Actualizar calendario si cambian las reservas desde otra pestaña
     window.addEventListener('storage', function(e) {
 
         if (e.key === STORAGE_KEY) {
             calendar.refetchEvents();
         }
-
     });
-
 });
