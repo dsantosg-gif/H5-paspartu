@@ -1,0 +1,18 @@
+let usuarios = ["admin", "juan", "maria", "pedro"];
+let contrasenas = ["1234", "juan123", "maria123", "pedro123"];
+
+function validarLogin() {
+
+    let usuario = document.getElementById("usuario").value;
+    let password = document.getElementById("password").value;
+
+    let posicion = usuarios.indexOf(usuario);
+
+    if (posicion !== -1 && contrasenas[posicion] === password) {
+        // Ir a la siguiente pagina
+        window.location.href = "inicio.html";
+
+    } else {
+        alert("ERROR: Usuario o contraseña incorrectos.");
+    }
+}
