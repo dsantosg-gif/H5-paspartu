@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar aula</title>
+
+    <link rel="stylesheet" href="../css/reservar.css">
+    <script src="../js/reservar.js" defer></script>
+</head>
+<body>
+
+    <aside class="panel-izquierdo">
+        <h3>☰</h3>
+        <a href="#op1" class="opcion" id="op1"><b>Reserva de aulas</b></a>
+        <a href="#op2" class="opcion">Reserva de material/herramientas</a>
+        <a href="#op3" class="opcion">Disponibilidad de profesores</a>
+        <a href="#op4" class="opcion">Registro de acceso a taller/aulas</a>
+    </aside>
+
+    <main>
+        <form id="form-reserva">
+            <table>
+                <tr>
+                    <td>Nombre</td>
+                    <td>
+                        <input type="text" id="nombre" name="nombre"
+                        placeholder="Nombre" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Apellido</td>
+                    <td>
+                        <input type="text" id="apellido" name="apellido"
+                        placeholder="Apellido" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Aula</td>
+                    <td>
+                        <select id="aula" name="aula" required>
+                            <option value="" disabled selected>Selecciona un aula</option>
+                            <option value="101">101</option>
+                            <option value="102">102</option>
+                            <option value="103">103</option>
+                            <option value="104">104</option>
+                            <option value="201">201</option>
+                            <option value="202">202</option>
+                            <option value="203">203</option>
+                            <option value="204">204</option>
+                            <option value="301">301</option>
+                            <option value="302">302</option>
+                            <option value="303">303</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Fecha</td>
+                    <td>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Horario</td>
+                    <td>
+                        <select id="horario" name="horario" required>
+                            <option value="" disabled selected>Selecciona un horario</option>
+
+                            <option value="08:15-08:40">08:15 - 08:40</option>
+                            <option value="08:40-09:05">08:40 - 09:05</option>
+                            <option value="09:05-09:30">09:05 - 09:30</option>
+                            <option value="09:30-09:55">09:30 - 09:55</option>
+                            <option value="09:55-10:20">09:55 - 10:20</option>
+                            <option value="10:20-10:45">10:20 - 10:45</option>
+                            <option value="10:45-11:10">10:45 - 11:10</option>
+                            <option value="11:10-11:35">11:10 - 11:35</option>
+                            <option value="11:35-12:00">11:35 - 12:00</option>
+                            <option value="12:00-12:25">12:00 - 12:25</option>
+                            <option value="12:25-12:50">12:25 - 12:50</option>
+                            <option value="12:50-13:15">12:50 - 13:15</option>
+                            <option value="13:15-13:40">13:15 - 13:40</option>
+                            <option value="13:40-14:05">13:40 - 14:05</option>
+                            <option value="14:05-14:30">14:05 - 14:30</option>
+                            <option value="14:30-14:55">14:30 - 14:55</option>
+                            <option value="14:55-15:20">14:55 - 15:20</option>
+                            <option value="15:20-15:45">15:20 - 15:45</option>
+                            <option value="15:45-16:10">15:45 - 16:10</option>
+                            <option value="16:10-16:35">16:10 - 16:35</option>
+                            <option value="16:35-17:00">16:35 - 17:00</option>
+                            <option value="17:00-17:25">17:00 - 17:25</option>
+                            <option value="17:25-17:50">17:25 - 17:50</option>
+                            <option value="17:50-18:15">17:50 - 18:15</option>
+                            <option value="18:15-18:40">18:15 - 18:40</option>
+                            <option value="18:40-19:05">18:40 - 19:05</option>
+                            <option value="19:05-19:30">19:05 - 19:30</option>
+                            <option value="19:30-19:55">19:30 - 19:55</option>
+                            <option value="19:55-20:20">19:55 - 20:20</option>
+                            <option value="20:20-20:45">20:20 - 20:45</option>
+                            <option value="20:45-21:10">20:45 - 21:10</option>
+                            <option value="21:10-21:35">21:10 - 21:35</option>
+                            <option value="21:35-22:00">21:35 - 22:00</option>
+
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <br>
+            <button><a href="reservaAulas.html">Volver</a></button>
+            <button type="submit">Enviar reserva</button>
+            <button type="reset">Borrar</button>
+
+        </form>
+    </main>
+
+</body>
+</html>
